@@ -1,0 +1,15 @@
+1. Why do we store the posts as a vector of Post pointers, and not as a vector of Posts?
+There are two main reasons.
+	We want to use Post pointers to make sure we don't have any issues with shallow copies of Posts, and instead consistently modify and call the same ones. In addition, it will generally reduce the amount of data sent and moved around.
+
+2. In LinkPost::toString(), why can you not access the message field directly?
+	Because message_ is a private member variable of its parent, Post. As a result, we need to use a getter or another public function to access the message_.
+
+3. You want to call the Post::toString method for Posts and LinkPost::toString
+method for LinkPost in User::getPostsString. What keyword makes this possible,
+and where does that keyword go?
+	We have virtual and override. virtual String Post::toString indicates that it can be overridden by child classes. Then, we can do String LinkPost::toString() override to really make sure we don't call the parent one by accident.
+
+4. In hours, (approximately) how much time did you spend on this assignment? (there
+are no wrong answers)
+	Debugging was the annoying part. Maybe 3 hours without it, 5 hours with it.
